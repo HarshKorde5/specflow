@@ -7,13 +7,13 @@ import { verifyToken } from "../utils/jwt.js";
 
 export const authenticate = async (req, res, next) => {
     try{
-        const authHeader = req.header.authorization;
+        const authHeader = req.headers.authorization;
 
         if(!authHeader || !authHeader.startsWith("Bearer ")){
             throw new AppError("Authentication required", 401);
         }
 
-        const token = authHeader.split( )[1];
+        const token = authHeader.split(" ")[1];
 
         if(!token){
             throw new AppError("Authentication required", 401);

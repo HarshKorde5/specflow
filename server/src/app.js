@@ -3,6 +3,7 @@ import cors from "cors";
 
 import authRoutes from "./routes/auth.routes.js";
 import { errorHandler } from "./middleware/error.middleware.js";
+import projectRoutes from "./routes/project.routes.js";
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.get("/api/health", (req, res) => {
 
 //Application routes
 app.use("/api/auth", authRoutes);
+app.use("/api/projects", projectRoutes);
 
 app.use((req,res)=>{
     res.status(404).json({
